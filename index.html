@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Tennis Trainer</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <main id="app">
+
+        <section id="home-screen" class="screen">
+
+            <header class="home-header">
+                <div class="logo">tennis trainer.</div>
+                <span>Your training space</span>
+            </header>
+
+            <div class="home-layout">
+
+                <div class="home-content">
+
+                    <span class="eyebrow">Build your confidence</span>
+
+                    <h1>Find your<br><span>flow.</span></h1>
+
+                    <p>
+                        Improve your technique and build confidence,
+                        one swing at a time.
+                    </p>
+
+                    <button id="start-button" class="primary-button">
+                        Start training &rarr;
+                    </button>
+
+                </div>
+
+                <div class="home-visual">
+
+                    <svg viewBox="0 0 300 380" aria-hidden="true">
+
+                        <g transform="rotate(-16 150 190)" fill="none" stroke="#E9DDF7" stroke-width="2.5">
+
+                            <rect x="55" y="45" width="190" height="290" />
+                            <rect x="78" y="45" width="144" height="290" />
+
+                            <path d="M55 190 H245" />
+                            <path d="M78 115 H222" />
+                            <path d="M78 265 H222" />
+                            <path d="M150 115 V265" />
+
+                        </g>
+
+                        <circle cx="195" cy="115" r="34" fill="#F3D5E9" />
+
+                        <path d="M171 91 Q205 113 179 143
+                                 M211 85 Q185 112 221 135" fill="none" stroke="white" stroke-width="3" />
+
+                    </svg>
+
+                </div>
+
+            </div>
+
+            <footer class="home-footer">
+                Your pace. Your practice. Your progress.
+            </footer>
+
+        </section>
+
+
+        <!-- Movement selection -->
+
+        <section id="movement-screen" class="screen" hidden>
+
+            <header class="screen-header">
+
+                <button id="home-button" class="back-button">
+                    &larr; Home
+                </button>
+
+                <div class="logo">tennis trainer.</div>
+
+            </header>
+
+            <div class="movement-content">
+
+                <div class="section-heading">
+                    <h2>Choose your movement.</h2>
+                    <p>What would you like to practise today?</p>
+                </div>
+
+                <div class="movement-grid">
+
+                    <button class="movement-card" data-movement="forehand">
+
+                        <span class="movement-number">01</span>
+
+                        <div class="movement-icon violet">
+                            <span>FH</span>
+                        </div>
+
+                        <h3>Forehand</h3>
+                        <p>Build a smooth, controlled swing.</p>
+
+                        <span class="card-arrow">&rarr;</span>
+
+                    </button>
+
+                    <button class="movement-card" data-movement="backhand">
+
+                        <span class="movement-number">02</span>
+
+                        <div class="movement-icon pink">
+                            <span>BH</span>
+                        </div>
+
+                        <h3>Backhand</h3>
+                        <p>Develop balance and control.</p>
+
+                        <span class="card-arrow">&rarr;</span>
+
+                    </button>
+
+                    <button class="movement-card" data-movement="serve">
+
+                        <span class="movement-number">03</span>
+
+                        <div class="movement-icon pink">
+                            <span>SV</span>
+                        </div>
+
+                        <h3>Serve</h3>
+                        <p>Practise a fluid serving motion.</p>
+
+                        <span class="card-arrow">&rarr;</span>
+
+                    </button>
+
+                    <button class="movement-card" data-movement="volley">
+
+                        <span class="movement-number">04</span>
+
+                        <div class="movement-icon violet">
+                            <span>VL</span>
+                        </div>
+
+                        <h3>Volley</h3>
+                        <p>Focus on short, controlled movements.</p>
+
+                        <span class="card-arrow">&rarr;</span>
+
+                    </button>
+
+                </div>
+
+            </div>
+
+            <footer class="home-footer">
+                Choose a movement and practise at your own pace.
+            </footer>
+
+        </section>
+
+
+        <!-- Technique instructions -->
+
+        <section id="technique-screen" class="screen" hidden>
+
+            <header class="screen-header">
+
+                <button id="movements-button" class="back-button">
+                    &larr; Movements
+                </button>
+
+                <div class="logo">tennis trainer.</div>
+
+            </header>
+
+            <div class="technique-content">
+
+                <div class="section-heading">
+
+                    <span class="eyebrow">Technique guide</span>
+
+                    <h2 id="technique-title">Forehand</h2>
+
+                    <p>Get familiar with the movement before you begin.</p>
+
+                </div>
+
+                <div class="technique-layout">
+
+                    <div class="technique-visual">
+
+                        <img id="technique-image" class="technique-image" src="assets/Forehand.gif"
+                            alt="Forehand demonstration in slow motion">
+
+
+                    </div>
+
+                    <div class="technique-instructions">
+
+                        <h3>Key steps</h3>
+
+                        <div id="technique-steps"></div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <footer class="technique-footer">
+
+                <p>Take your time. Start whenever you feel ready.</p>
+
+                <button id="practice-button" class="primary-button">
+                    Start practice &rarr;
+                </button>
+
+            </footer>
+
+        </section>
+
+
+        <!-- Practice screen -->
+
+        <section id="practice-screen" class="screen" hidden>
+
+            <header class="screen-header">
+
+                <button id="guide-button" class="back-button">
+                    &larr; Technique guide
+                </button>
+
+                <div class="logo">tennis trainer.</div>
+
+            </header>
+
+            <div class="practice-content">
+
+                <div class="section-heading">
+
+                    <span class="eyebrow">Training session</span>
+
+                    <h2 id="practice-title">Practise your forehand.</h2>
+
+                    <p>Focus on the movement, not the result.</p>
+
+                </div>
+
+                <div class="practice-layout">
+
+                    <div class="practice-visual">
+
+                        <video id="live-camera" autoplay playsinline muted hidden></video>
+
+                        <div id="camera-placeholder">
+                            <span>Live camera</span>
+                            <p id="camera-message" class="visual-note">
+                                Camera not connected
+                            </p>
+                        </div>
+
+                    </div>
+
+                    <div class="feedback-panel">
+
+                        <div class="tracking-status">
+
+                            <span class="status-dot"></span>
+
+                            <span id="tracking-status">
+                                Demo mode
+                            </span>
+
+                        </div>
+
+                        <div id="waiting-feedback">
+
+                            <h3>Ready when you are.</h3>
+
+                            <p id="practice-instruction">
+                                Perform a swing at your own pace.
+                            </p>
+
+                        </div>
+
+                        <div id="swing-feedback" hidden aria-live="polite">
+
+                            <h3 id="feedback-title"></h3>
+
+                            <div class="feedback-positive">
+
+                                <h4>What went well</h4>
+
+                                <p id="positive-feedback"></p>
+
+                            </div>
+
+                            <div class="feedback-suggestion">
+
+                                <h4>Try next time</h4>
+
+                                <p id="suggestion-feedback"></p>
+
+                            </div>
+
+                        </div>
+
+                        <div id="accuracy-container" hidden>
+
+                            <span>Movement accuracy</span>
+
+                            <strong id="accuracy-value"></strong>
+
+                        </div>
+
+                        <div class="swing-counter">
+
+                            <span>Swings completed</span>
+
+                            <strong id="swing-count">0</strong>
+
+                        </div>
+
+                        <p class="feedback-note" id="feedback-note">
+                            Take your time.
+                        </p>
+
+                        <button id="simulate-button" class="demo-button">
+                            Simulate swing
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <footer class="technique-footer">
+
+                <p>Every attempt is an opportunity to learn.</p>
+
+                <button id="end-session-button" class="secondary-button">
+                    End session
+                </button>
+
+            </footer>
+
+        </section>
+
+
+        <!-- Session summary -->
+
+        <section id="summary-screen" class="screen" hidden>
+
+            <header class="screen-header">
+
+                <span class="summary-label">Session summary</span>
+
+                <div class="logo">tennis trainer.</div>
+
+            </header>
+
+            <div class="summary-content">
+
+                <div class="summary-heading">
+
+                    <div class="completion-icon">&#10003;</div>
+
+                    <h2 id="summary-title">That's a wrap!</h2>
+
+                    <p id="summary-message">
+                        Every practice session is a step forward.
+                    </p>
+
+                </div>
+
+                <div class="summary-grid">
+
+                    <div class="summary-card">
+
+                        <span>Movement practised</span>
+
+                        <h3 id="summary-movement"></h3>
+
+                    </div>
+
+                    <div class="summary-card">
+
+                        <span>Swings completed</span>
+
+                        <h3 id="summary-count">0</h3>
+
+                    </div>
+
+                </div>
+
+
+                <p id="summary-demo-note" class="summary-demo-note" hidden>
+                    This session contains simulated feedback.
+                </p>
+
+                <div class="summary-actions">
+
+                    <button id="summary-home-button" class="secondary-button">
+                        Back to home
+                    </button>
+
+                    <button id="summary-movements-button" class="secondary-button">
+                        Choose another movement
+                    </button>
+
+                    <button id="repeat-button" class="primary-button">
+                        Practise again
+                    </button>
+
+                </div>
+
+            </div>
+
+            <footer class="home-footer">
+                Your pace. Your practice. Your progress.
+            </footer>
+
+        </section>
+
+
+    </main>
+
+    <script src="feedback.js"></script>
+    <script src="script.js"></script>
+
+</body>
+
+</html>
